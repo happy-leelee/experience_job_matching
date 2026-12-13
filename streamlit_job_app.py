@@ -1,4 +1,3 @@
-
 import json
 import re
 import uuid
@@ -13,6 +12,7 @@ from selenium.common.exceptions import NoSuchElementException, TimeoutException,
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.chrome.service import Service
 
 st.set_page_config(page_title="내 경험과 채용 공고 매칭하기", layout="wide")
 
@@ -97,15 +97,18 @@ def page_url(page_number):
     query["page"] = str(page_number)
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
 
-#브라우저 안 보이게 열어줌
+
 def make_driver():
     options = webdriver.ChromeOptions()
+    options.binary_location = "/usr/bin/chromium"
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1440,1200")
-    return webdriver.Chrome(options=options)
+
+    service = Service("/usr/bin/chromedriver")
+    return webdriver.Chrome(service=service, options=options)
 
 #HTML 
 LISTING_BLOCK = 'tr:has(a.recruit-link[href*="/activity/"])'
